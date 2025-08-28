@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Beautiful Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #3551cf 0%, #50afd4 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .container {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            position: relative;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100%;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+
+        .page-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Page Specific Styles */
+        .hero {
+            text-align: center;
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(238, 90, 82, 0.5);
+        }
+
+        /* Card Styles */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideInUp 0.8s ease forwards;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .card-content {
+            flex-grow: 1;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h3 .icon {
+            margin-right: 15px;
+            font-size: 1.8rem;
+            transition: transform 0.4s ease-in-out;
+            display: inline-block;
+        }
+        
+        .card:hover h3 .icon {
+            transform: rotate(360deg) scale(1.2);
+        }
+        
+        .detail-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            align-self: flex-start;
+        }
+
+        .detail-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(238, 90, 82, 0.3);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.2s forwards;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: white;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.4s forwards;
+        }
+
+        .back-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        /* Detail View Styles */
+        .detail-view {
+            color: white;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+        }
+
+        .detail-view h2 {
+            color: white;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        .detail-view p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .detail-view img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            display: block;
+        }
+        
+        .detail-view ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .detail-view ul li {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 5px solid #ffd700;
+        }
+
+        /* Contact Form Styles */
+        .contact-section {
+            color: white;
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            color: #ffd700;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ffd700;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .submit-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(238, 90, 82, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-circle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-circle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-circle:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .nav-menu {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">✨ MyWebsite</a>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-page="index">หน้าแรก</a></li>
+                <li><a href="#" class="nav-link" data-page="activities">กิจกรรม</a></li>
+                <li><a href="#" class="nav-link" data-page="education">การศึกษา</a></li>
+                <li><a href="#" class="nav-link" data-page="interests">ความสนใจ</a></li>
+                <li><a href="#" class="nav-link" data-page="travel">การท่องเที่ยว</a></li>
+                <li><a href="#" class="nav-link" data-page="contact">ติดต่อ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page active" id="index">
+            <div class="page-content">
+                <div class="hero">
+                    <h1>ยินดีต้อนรับสู่เว็บไซต์ของ สุรยุทธสุขศิริ</h1>
+                    <p>การนำเสนอความสนใจของตนเองและสถานที่ท่องเที่ยว</p>
+                    <a href="#" class="cta-button" data-page="activities">เริ่มต้นสำรวจ</a>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card" onclick="showPage('activities')">
+                        <div class="card-content">
+                            <h3><span class="icon">🎯</span> กิจกรรม</h3>
+                            <p>ความชื่นชอบในการทำกิจกรรมต่างๆ</p>
+                        </div>
+                    </div>
+                    <div class="card" onclick="showPage('education')">
+                        <div class="card-content">
+                            <h3><span class="icon">📚</span> การศึกษา</h3>
+                            <p>ข้อมูลที่เกี่ยวกับการศึกษา ความถนัด เป้าหมายที่ศึกษา</p>
+                        </div>
+                    </div>
+                    <div class="card" onclick="showPage('travel')">
+                        <div class="card-content">
+                            <h3><span class="icon">✈️</span> การท่องเที่ยว</h3>
+                            <p>สถานที่ท่องเที่ยวของจังหวัดสุรินทร์</p>
+                        </div>
+                    </div>
+                    <div class="card" onclick="showPage('interests')">
+                        <div class="card-content">
+                            <h3><span class="icon">💡</span> ความสนใจ</h3>
+                            <p>ความสนใจที่อยากศึกษาเพิ่มเติม</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="activities">
+            <div class="page-content">
+                <div class="main-view" id="activities-main-view">
+                    <div class="section-header">
+                        <h2>กิจกรรม</h2>
+                        <p>กิจกรรมที่สนใจ</p>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <div class="card" data-detail-id="drawing">
+                            <div class="card-content">
+                                <h3><span class="icon">🎨</span> การวาดภาพ</h3>
+                                <p>เรียนรู้เทคนิคการวาดภาพและใช้สีต่างๆ เพื่อสร้างงานศิลปะ</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('activities', 'drawing')">ดูรายละเอียด</a>
+                        </div>
+                        <div class="card" data-detail-id="exercise">
+                            <div class="card-content">
+                                <h3><span class="icon">🏃‍♀️</span>การออกกำลังกาย</h3>
+                                <p>การออกกำลังกายไม่จำเป็นต้องหนักเสมอไป</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('activities', 'exercise')">ดูรายละเอียด</a>
+                        </div>
+                        <div class="card" data-detail-id="music">
+                            <div class="card-content">
+                                <h3><span class="icon">🎵</span> ดนตรี</h3>
+                                <p>การฟังเพลงเพื่อให้ผ่อนคลาย เล่นเครื่องดนตรี และการแต่งเพลง</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('activities', 'music')">ดูรายละเอียด</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-view" id="activities-detail-view" style="display: none;">
+                    <a href="#" class="back-button" onclick="hideDetail('activities')">← ย้อนกลับ</a>
+                    <div id="activities-detail-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="education">
+            <div class="page-content">
+                <div class="main-view" id="education-main-view">
+                    <div class="section-header">
+                        <h2>การศึกษา</h2>
+                        <p>พัฒนาความรู้และทักษะใหม่ๆ อย่างต่อเนื่อง</p>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <div class="card" data-detail-id="technology">
+                            <div class="card-content">
+                                <h3><span class="icon">💻</span> เทคโนโลยี</h3>
+                                <p>เรียนรู้เทคโนโลยีใหม่ๆ การเขียนโปรแกรม และการพัฒนาเว็บไซต์</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('education', 'technology')">ดูรายละเอียด</a>
+                        </div>
+                        <div class="card" data-detail-id="languages">
+                            <div class="card-content">
+                                <h3><span class="icon">🌐</span> ภาษา</h3>
+                                <p>ฝึกฝนภาษาต่างประเทศเพื่อการสื่อสารที่ดีขึ้น</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('education', 'languages')">ดูรายละเอียด</a>
+                        </div>
+                        <div class="card" data-detail-id="management">
+                            <div class="card-content">
+                                <h3><span class="icon">📊</span> การจัดการ</h3>
+                                <p>เรียนรู้หลักการจัดการและการวางแผนที่มีประสิทธิภาพ</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('education', 'management')">ดูรายละเอียด</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-view" id="education-detail-view" style="display: none;">
+                    <a href="#" class="back-button" onclick="hideDetail('education')">← ย้อนกลับ</a>
+                    <div id="education-detail-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="interests">
+            <div class="page-content">
+                <div class="main-view" id="interests-main-view">
+                    <div class="section-header">
+                        <h2>ความสนใจ</h2>
+                        <p>สิ่งที่เราชื่นชอบและใช้เวลาว่างอย่างมีความสุข</p>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <div class="card" data-detail-id="movies">
+                            <div class="card-content">
+                                <h3><span class="icon">🎬</span> ภาพยนตร์</h3>
+                                <p>รับชมภาพยนตร์และซีรีส์ที่หลากหลายประเภท</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('interests', 'movies')">ดูรายละเอียด</a>
+                        </div>
+                        <div class="card" data-detail-id="gaming">
+                            <div class="card-content">
+                                <h3><span class="icon">🍔</span>ทำอาหาร</h3>
+                                <p>การลองทำอาหารในรูปเเบบที่ไม่เหมือนคนอื่น</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('interests', 'gaming')">ดูรายละเอียด</a>
+                        </div>
+                        <div class="card" data-detail-id="gardening">
+                            <div class="card-content">
+                                <h3><span class="icon">🌱</span> ปลูกต้นไม้</h3>
+                                <p>ดูแลสวนและปลูกต้นไม้เพื่อสิ่งแวดล้อมที่ดี</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('interests', 'gardening')">ดูรายละเอียด</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-view" id="interests-detail-view" style="display: none;">
+                    <a href="#" class="back-button" onclick="hideDetail('interests')">← ย้อนกลับ</a>
+                    <div id="interests-detail-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="travel">
+            <div class="page-content">
+                <div class="main-view" id="travel-main-view">
+                    <div class="section-header">
+                        <h2>การท่องเที่ยวของจังหวัดสุรินทร์</h2>
+                        <p>สำรวจวัฒนธรรมและประสบการณ์ใหม่ๆ</p>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <div class="card" data-detail-id="mountains">
+                            <div class="card-content">
+                                <h3><span class="icon">🏔️</span> ภูเขา</h3>
+                                <p>เขาพนมสวาย: เป็นภูเขาศักดิ์สิทธิ์มี 3 ยอด เป็นจุดชมวิวเมืองสุรินทร์...</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('travel', 'mountains')">ดูรายละเอียด</a>
+                        </div>
+                        <div class="card" data-detail-id="culture">
+                            <div class="card-content">
+                                <h3><span class="icon">🏛️</span> วัฒนธรรม</h3>
+                                <p>หมู่บ้านช้างบ้านตากลาง: เรียนรู้วิถีชีวิตของชาวกูยและช้าง...</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('travel', 'culture')">ดูรายละเอียด</a>
+                        </div>
+                        <div class="card" data-detail-id="food">
+                            <div class="card-content">
+                                <h3><span class="icon">🍜</span> อาหาร</h3>
+                                <p>อาหารพื้นบ้าน: เช่น สลอตราว (แกงเผือก) และ ซันลอเจก (แกงกล้วย)...</p>
+                            </div>
+                            <a href="#" class="detail-button" onclick="showDetail('travel', 'food')">ดูรายละเอียด</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-view" id="travel-detail-view" style="display: none;">
+                    <a href="#" class="back-button" onclick="hideDetail('travel')">← ย้อนกลับ</a>
+                    <div id="travel-detail-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="contact">
+            <div class="page-content">
+                <div class="contact-section">
+                    <div class="section-header">
+                        <h2>📞 ติดต่อ</h2>
+                        <p>หากมีข้อสงสัยหรือต้องการติดต่อ กรุณาใส่ข้อมูลด้านล่าง</p>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">ชื่อ</label>
+                                <input type="text" id="name" placeholder="กรอกชื่อของคุณ" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">เบอร์โทรศัพท์</label>
+                                <input type="tel" id="phone" placeholder="กรอกเบอร์โทรศัพท์" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">อีเมล</label>
+                                <input type="email" id="email" placeholder="กรอกอีเมลของคุณ" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">ข้อความ</label>
+                                <textarea id="message" rows="4" placeholder="ฝากข้อความไว้..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="submit-button">ส่งข้อมูล</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Detail content data
+        const detailContent = {
+            activities: {
+                drawing: {
+                    title: '🎨 การวาดภาพ',
+                    content: `
+                        <h2>🎨 การวาดภาพ</h2>
+                        <p>การวาดภาพเป็นงานอดิเรกที่ช่วยให้ผ่อนคลายและแสดงออกถึงความคิดสร้างสรรค์ ผมสนใจในการเรียนรู้เทคนิคการวาดภาพแบบต่างๆ</p>
+                        
+                        <h3>ประเภทของการวาดที่สนใจ:</h3>
+                        <ul>
+                            <li>การวาดภาพดินสอ - เริ่มต้นจากการสเก็ตภาพง่ายๆ</li>
+                            <li>การวาดภาพสี - ใช้สีน้ำและสีอะคริลิค</li>
+                            <li>การวาดดิจิทัล - ใช้แท็บเล็ตและโปรแกรมวาดภาพ</li>
+                            <li>การวาดภาพการ์ตูน - สร้างตัวละครและเรื่องราว</li>
+                        </ul>
+                        
+                        <h3>ประโยชน์ที่ได้รับ:</h3>
+                        <p>การวาดภาพช่วยพัฒนาความสังเกต ความอดทน และความคิดสร้างสรรค์ นอกจากนี้ยังเป็นวิธีการผ่อนคลายที่ดี และสามารถแสดงออกถึงความรู้สึกได้อย่างชัดเจน</p>
+                    `
+                },
+                exercise: {
+                    title: '🏃‍♀️ การออกกำลังกาย',
+                    content: `
+                        <h2>🏃‍♀️ การออกกำลังกาย</h2>
+                        <p>การออกกำลังกายเป็นส่วนสำคัญในการดูแลสุขภาพ ไม่จำเป็นต้องหนักหรือซับซ้อน แค่ทำสม่ำเสมอก็เพียงพอ</p>
+                        
+                        <h3>กิจกรรมที่ชื่นชอบ:</h3>
+                        <ul>
+                            <li>การเดินเร็ว - ออกกำลังกายง่ายๆ ในช่วงเช้าหรือเย็น</li>
+                            <li>การยืดเหยียด - ช่วยให้กล้ามเนื้อผ่อนคลาย</li>
+                            <li>การเล่นกีฬา - บาสเก็ตบอล แบดมินตัน</li>
+                            <li>การว่ายน้ำ - ออกกำลังกายแบบไม่กระทบข้อต่อ</li>
+                        </ul>
+                        
+                        <h3>เป้าหมาย:</h3>
+                        <p>การมีสุขภาพที่แข็งแรง ลดความเครียด เพิ่มความมั่นใจ และสร้างนิสัยที่ดีในการดูแลตนเอง การออกกำลังกายสม่ำเสมอจะช่วยให้มีพลังงานในการทำกิจกรรมอื่นๆ</p>
+                    `
+                },
+                music: {
+                    title: '🎵 ดนตรี',
+                    content: `
+                        <h2>🎵 ดนตรี</h2>
+                        <p>ดนตรีเป็นศิลปะที่สวยงามและสามารถสื่อสารอารมณ์ได้อย่างลึกซึ้ง ผมชื่นชอบทั้งการฟังและการสร้างสรรค์ดนตรี</p>
+                        
+                        <h3>กิจกรรมดนตรีที่สนใจ:</h3>
+                        <ul>
+                            <li>การฟังเพลง - หลากหลายแนวเพลง เพื่อผ่อนคลายและสร้างแรงบันดาลใจ</li>
+                            <li>การเล่นกีตาร์ - เรียนรู้คอร์ดและการตีแทปง่ายๆ</li>
+                            <li>การแต่งเพลง - เขียนทำนองและเนื้อร้องง่ายๆ</li>
+                            <li>การร้องเพลง - ฝึกฝนเสียงและการควบคุมลมหายใจ</li>
+                        </ul>
+                        
+                        <h3>ประโยชน์:</h3>
+                        <p>ดนตรีช่วยพัฒนาความจำ ความสมาธิ และความคิดสร้างสรรค์ นอกจากนี้ยังช่วยผ่อนคลาย ลดความเครียด และเป็นช่องทางในการแสดงออกทางอารมณ์อย่างดี</p>
+                    `
+                }
+            },
+          
+                languages: {
+                    title: '🌐 ระดับการศึกษา',
+                    content: `
+                        <h2>🌐 ระดับการศึกษา</h2>
+                        <h3>ระดับการศึกษา</h3>
+                        <ul>
+                            <li>จบมาจากโรงเรียน รัชภาคย์</li>
+                            <li>กำลังศึกษาที่ระดับชั่้น ปวช.2</li>
+                            <li>ปัจจุบันศึกษาอยู่ที่วิทยาลัยพณิชยการอินทราชัย</li>
+                        </ul>
+                    `
+                },
+                
+            interests: {
+                movies: {
+                    title: '🎬 ภาพยนตร์',
+                    content: `
+                        <h2>🎬 ภาพยนตร์</h2>
+                        <p>การรับชมภาพยนตร์เป็นการพักผ่อนและเรียนรู้มุมมองใหม่ๆ จากเรื่องราวและตัวละครที่หลากหลาย</p>
+                        
+                        <h3>ประเภทภาพยนตร์ที่ชื่นชอบ:</h3>
+                        <ul>
+                            <li>หนังแอ็คชั่น - ความตื่นเต้นและฉากต่อสู้ที่สวยงาม</li>
+                            <li>หนังดราม่า - เรื่องราวที่สะเทือนใจและสร้างแรงบันดาลใจ</li>
+                            <li>หนังไซ-ไฟ - จินตนาการและเทคโนโลยีในอนาคต</li>
+                            <li>หนังคอมเมดี้ - ความสนุกสนานและการผ่อนคลาย</li>
+                        </ul>
+                        
+                        <h3>ประโยชน์ที่ได้รับ:</h3>
+                        <p>ภาพยนตร์ช่วยเสริมสร้างจินตนาการ ความเข้าใจในวัฒนธรรมต่างๆ และเป็นแหล่งเรียนรู้ภาษาอังกฤษ นอกจากนี้ยังเป็นวิธีการผ่อนคลายหลังจากวันที่เหนื่อย</p>
+                    `
+                },
+                gaming: {
+                    title: '🍔ทำอาหาร',
+                    content: `
+                        <h2>🍔ทำอาหาร</h2>
+                        <p>การทำอาหารเองเป็นการฝึกทักษะในด้านนี้ด้วย</p>
+                        
+                        <h3>ประเภทการทำอาหารที่สนใจ:</h3>
+                        <ul>
+                            <li>การฝึกทัษะทางด้านหั่น</li>
+                            <li>การฝึกทัษะทางด้านปิ่งย่าง</li>
+                            <li>เท็ตนิคต่างๆเช่นการจัดมีดยังไงไห้มั่นคง</li>
+                            <li>การไช้ควมคิดสร้างสรรทำไมนูอาหารในรูปเเบบไหม่</li>
+                        </ul>
+                        
+
+                    `
+                },
+                gardening: {
+                    title: '🌱 ปลูกต้นไม้',
+                    content: `
+                        <h2>🌱 ปลูกต้นไม้</h2>
+                        <p>การปลูกต้นไม้เป็นกิจกรรมที่ช่วยผ่อนคลาย เชื่อมต่อกับธรรมชาติ และสร้างประโยชน์ให้กับสิ่งแวดล้อม</p>
+                        
+                        <h3>ต้นไม้ที่ชื่นชอบ:</h3>
+                        <ul>
+                            <li>ต้นไม้ผลไม้ - มะม่วง มะนาว ฝรั่ง</li>
+                            <li>ไม้ดอก - บานชื่น กุหลาบ ดาวรุ่ง</li>
+                            <li>พืชผัก - ผักชี โหระพา พริก</li>
+                            <li>ไม้ประดับ - หนองนุช อินทผาลัม</li>
+                        </ul>
+                        
+                        <h3>ประโยชน์:</h3>
+                        <p>ช่วยลดความเครียด ได้อากาศบริสุทธิ์ อาหารปลอดสารพิษ และเป็นส่วนหนึ่งในการอนุรักษ์สิ่งแวดล้อม การดูแลต้นไม้ยังสอนให้เรารู้จักความอดทนและความรับผิดชอบ</p>
+                    `
+                }
+            },
+            travel: {
+                mountains: {
+                    title: '🏔️ เขาพนมสวาย',
+                    content: `
+                        <h2>🏔️ เขาพนมสวาย</h2>
+                        <p>เขาพนมสวายเป็นสถานที่ท่องเที่ยวที่สำคัญของจังหวัดสุรินทร์ เป็นภูเขาศักดิ์สิทธิ์ที่มี 3 ยอดเขา</p>
+                        
+                        <h3>จุดเด่นของเขาพนมสวาย:</h3>
+                        <ul>
+                            <li>จุดชมวิวเมืองสุรินทร์ - มองเห็นวิวเมืองแบบ 360 องศา</li>
+                            <li>พระพุทธรูปใหญ่ - พระพุทธรูปปางมารวิชัยสีทอง</li>
+                            <li>วัดพนมสวาย - วัดโบราณที่มีประวัติศาสตร์ยาวนาน</li>
+                            <li>ถ้ำพระ - ถ้ำธรรมชาติที่มีพระพุทธรูปประดิษฐาน</li>
+                        </ul>
+                        
+                        <h3>กิจกรรมที่น่าสนใจ:</h3>
+                        <p>เดินทางขึ้นเขาเพื่อชมวิว ไหว้พระขอพร ถ่ายรูปกับธรรมชาติ และเรียนรู้ประวัติศาสตร์ของสถานที่ เวลาที่เหมาะสำหรับการขึ้นคือช่วงเช้าหรือเย็น เพื่อหลีกเลี่ยงแสงแดดแรง</p>
+                    `
+                },
+                culture: {
+                    title: '🏛️ หมู่บ้านช้างบ้านตากลาง',
+                    content: `
+                        <h2>🏛️ หมู่บ้านช้างบ้านตากลาง</h2>
+                        <p>หมู่บ้านช้างบ้านตากลางเป็นแหล่งเรียนรู้วิถีชีวิตของชาวกูยและการอยู่ร่วมกับช้างอย่างกลมกลืน</p>
+                        
+                        <h3>สิ่งที่น่าสนใจ:</h3>
+                        <ul>
+                            <li>การสาธิตการฝึกช้าง - ดูวิธีการฝึกช้างแบบดั้งเดิม</li>
+                            <li>การขี่ช้าง - ประสบการณ์ขี่ช้างท่องป่า</li>
+                            <li>การแสดงช้าง - ช้างแสดงทักษะต่างๆ</li>
+                            <li>วิถีชีวิตชาวกูย - เรียนรู้วัฒนธรรมและประเพณี</li>
+                        </ul>
+                        
+                        <h3>ความสำคัญ:</h3>
+                        <p>เป็นแหล่งอนุรักษ์ช้างไทย ถ่ายทอดภูมิปัญญาชาวบ้านในการดูแลช้าง และเป็นแหล่งเรียนรู้เกี่ยวกับการอยู่ร่วมกันระหว่างมนุษย์กับสัตว์อย่างสันติ</p>
+                    `
+                },
+                food: {
+                    title: '🍜 อาหารพื้นบ้านสุรินทร์',
+                    content: `
+                        <h2>🍜 อาหารพื้นบ้านสุรินทร์</h2>
+                        <p>อาหารพื้นบ้านสุรินทร์มีเอกลักษณ์เฉพาะ สะท้อนวิถีชีวิตและวัฒนธรรมของคนในพื้นที่</p>
+                        
+                        <h3>อาหารพื้นเมืองที่มีชื่อ:</h3>
+                        <ul>
+                            <li>สลอตราว (แกงเผือก) - แกงที่ทำจากเผือกและเนื้อสัตว์</li>
+                            <li>ซันลอเจก (แกงกล้วย) - แกงที่ใช้หัวกล้วยเป็นส่วนประกอบ</li>
+                            <li>ส้มตำปลาร้า - ส้มตำที่ใส่ปลาร้าแบบอีสาน</li>
+                            <li>ข้าวกิ๊บ - ข้าวคลุกเคล้ากับน้ำปลาร้าและผักสด</li>
+                        </ul>
+                        
+                        <h3>เอกลักษณ์:</h3>
+                        <p>อาหารสุรินทร์มีรสชาติจัดจ้าน ใช้วัตถุดิบจากธรรมชาติ เช่น หัวไผ่ หน่อไม้ ผักป่า และมีการปรุงแต่งที่เป็นเอกลักษณ์ สะท้อนความเป็นอีสานแต่ก็มีวัฒนธรรมเขมรผสมผสานอยู่ด้วย</p>
+                    `
+                }
+            }
+        };
+
+        // Navigation functionality
+        function showPage(pageId) {
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to current nav link
+            document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+            
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Reset any detail views
+            hideAllDetails();
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Detail view functionality
+        function showDetail(section, detailId) {
+            const mainView = document.getElementById(`${section}-main-view`);
+            const detailView = document.getElementById(`${section}-detail-view`);
+            const detailContent = document.getElementById(`${section}-detail-content`);
+            
+            // Hide main view and show detail view
+            mainView.style.display = 'none';
+            detailView.style.display = 'block';
+            
+            // Set detail content
+            if (window.detailContent && window.detailContent[section] && window.detailContent[section][detailId]) {
+                detailContent.innerHTML = window.detailContent[section][detailId].content;
+            }
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function hideDetail(section) {
+            const mainView = document.getElementById(`${section}-main-view`);
+            const detailView = document.getElementById(`${section}-detail-view`);
+            
+            // Show main view and hide detail view
+            mainView.style.display = 'block';
+            detailView.style.display = 'none';
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function hideAllDetails() {
+            ['activities', 'education', 'interests', 'travel'].forEach(section => {
+                const mainView = document.getElementById(`${section}-main-view`);
+                const detailView = document.getElementById(`${section}-detail-view`);
+                
+                if (mainView && detailView) {
+                    mainView.style.display = 'block';
+                    detailView.style.display = 'none';
+                }
+            });
+        }
+
+        // Make detailContent available globally
+        window.detailContent = detailContent;
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    if (pageId) {
+                        showPage(pageId);
+                    }
+                });
+            });
+
+            // CTA button
+            document.querySelectorAll('.cta-button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    if (pageId) {
+                        showPage(pageId);
+                    }
+                });
+            });
+
+            // Contact form
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('ส่งข้อมูลเรียบร้อยแล้ว! ขอบคุณที่ติดต่อมา');
+                    this.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
